@@ -1,6 +1,6 @@
 import { listWorktrees } from "./browse";
 import { ExecError, git, gitLine, gitTry } from "./exec";
-import { RepoError, resolveDefaultBranch } from "./git";
+import { RepoError, resolveDefaultBranch, resolveRev } from "./git";
 import { githubToken } from "./github";
 
 /**
@@ -149,9 +149,6 @@ async function fetchFromOrigin(
   throw last;
 }
 
-const sha = (root: string, ref: string) =>
-  gitLine(root, ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`]);
-
 const isAncestor = async (root: string, a: string, b: string) =>
   (await gitTry(root, ["merge-base", "--is-ancestor", a, b])) !== null;
 
@@ -174,7 +171,7 @@ export async function fetchBranch(
   }
 
   const alongside = base ?? (await resolveDefaultBranch(root));
-  const before = await sha(root, `refs/remotes/origin/${branch}`);
+  const before = await resolveRev(root, `refs/remotes/origin/${branch}`);
   try {
     await fetchFromOrigin(
       root,
@@ -193,10 +190,10 @@ export async function fetchBranch(
     );
   }
 
-  const after = await sha(root, `refs/remotes/origin/${branch}`);
+  const after = await resolveRev(root, `refs/remotes/origin/${branch}`);
   if (!after) throw new RepoError(`\`${branch}\` isn't on origin.`, "git");
 
-  const local = await sha(root, `refs/heads/${branch}`);
+  const local = await resolveRev(root, `refs/heads/${branch}`);
   if (!local) {
     // Names the full ref, because a local branch called `origin/<branch>`
     // would win over the remote-tracking one. Writes the upstream itself,
