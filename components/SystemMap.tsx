@@ -12,6 +12,7 @@ import {
 import type { RecordUse } from "@/lib/flows/rows";
 import type { MapEdge, MapNode, MapResponse } from "@/lib/map";
 import { viewKey, viewParams } from "@/lib/url";
+import { fileSection } from "./DiffFile";
 import { edgePath, nestedLayout } from "./graph";
 import { AlertIcon, ChevronDownIcon } from "./icons";
 import { Button, CopyButton, Spinner, Ticked } from "./ui";
@@ -92,9 +93,7 @@ function layout(
 
 /** Scroll the diff to a file and flash its header. */
 export function jumpToFile(path: string, root: ParentNode = document): boolean {
-  const section = root.querySelector<HTMLElement>(
-    `#${CSS.escape(`file-${encodeURIComponent(path)}`)}`,
-  );
+  const section = fileSection(root, path);
   if (!section) return false;
   section.scrollIntoView({ block: "start" });
   section.classList.remove("flash");
