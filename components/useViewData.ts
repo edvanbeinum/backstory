@@ -20,6 +20,19 @@ async function getJson<T>(url: string): Promise<T> {
 }
 
 /**
+ * Asks the server to read main's data model and map. It starts each unless the
+ * repo is turned off or main has a model of that kind already.
+ */
+export const startMainReads = (repo: string) => {
+  const trunk = `repo=${encodeURIComponent(repo)}&trunk=1`;
+  return Promise.all(
+    ["data", "map"].map((api) =>
+      fetch(`/api/${api}?${trunk}`, { method: "POST" }),
+    ),
+  );
+};
+
+/**
  * A view's data: its diff, its map and its data model, each kept with the
  * view it was read for, so a switch keeps the last view on screen until this
  * one's answers arrive and never pairs one view's diff with another's map.
@@ -74,14 +87,11 @@ export function useViewData({
   const workingDiffKey =
     rev === WORKING_REV || rev === BRANCH_REV ? branchEnds : -1;
 
-  // Start reading main's data model and map as a repo opens, while a pull
-  // request is still being chosen. The server starts each unless the repo is
-  // turned off or main has a model of that kind already.
+  // Start main's reads as a repo opens, while a pull request is still being
+  // chosen.
   useEffect(() => {
     if (!ready || !repo) return;
-    const trunk = `repo=${encodeURIComponent(repo)}&trunk=1`;
-    for (const api of ["data", "map"])
-      void fetch(`/api/${api}?${trunk}`, { method: "POST" }).catch(() => {});
+    startMainReads(repo).catch(() => {});
   }, [ready, repo]);
 
   useEffect(() => {

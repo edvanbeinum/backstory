@@ -225,7 +225,8 @@ primitives:
     file: components/useViewData.ts
     symbols:
       - useViewData
-    use: "A view's diff, map and data model, each kept with the view it was read for, so `diffIsCurrent`, `map` and `data` never pair one view's answer with another. `workingDiffKey` says when a view's diff can have moved, which its flows follow too. Posts main's map and data model reads as a repo opens."
+      - startMainReads
+    use: "A view's diff, map and data model, each kept with the view it was read for, so `diffIsCurrent`, `map` and `data` never pair one view's answer with another. `workingDiffKey` says when a view's diff can have moved, which its flows follow too. Posts main's map and data model reads as a repo opens, through `startMainReads`, which turning a repo's reading back on posts too."
   - name: the open view
     block: UI tabs
     file: components/ViewContext.tsx
