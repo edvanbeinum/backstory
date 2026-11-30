@@ -14,7 +14,7 @@ import type {
   RepoInfo,
   ReviewThread,
 } from "@/lib/types";
-import { hunkKey } from "./DiffFile";
+import { fileSection, hunkKey } from "./DiffFile";
 import { DiffView, type DiffSection } from "./DiffView";
 import { jumpToFile } from "./SystemMap";
 import type { NotesApi } from "./useNotes";
@@ -32,11 +32,6 @@ export interface FilesJump {
   at: number;
 }
 
-const sectionFor = (root: ParentNode, path: string) =>
-  root.querySelector<HTMLElement>(
-    `#${CSS.escape(`file-${encodeURIComponent(path)}`)}`,
-  );
-
 /** The line, once its file has rendered it. */
 const rowFor = (
   root: ParentNode,
@@ -44,7 +39,7 @@ const rowFor = (
   side: "old" | "new",
   line: number,
 ) =>
-  sectionFor(root, path)?.querySelector<HTMLElement>(
+  fileSection(root, path)?.querySelector<HTMLElement>(
     `tr[data-${side}-line="${line}"]`,
   ) ?? null;
 
@@ -232,7 +227,7 @@ export function FilesChanged({
           row.classList.add("flash");
           done = true;
         } else if (!revealed) {
-          const section = sectionFor(root, path);
+          const section = fileSection(root, path);
           section?.dispatchEvent(new CustomEvent("backstory:reveal"));
           revealed = !!section;
         }
