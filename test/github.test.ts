@@ -30,7 +30,7 @@ const PR = {
   isDraft: false,
   baseRefName: "main",
   headRefName: "feature",
-  author: { login: "ed" },
+  author: { login: "author" },
   isCrossRepository: false,
   headRepositoryOwner: { login: "acme" },
 };
