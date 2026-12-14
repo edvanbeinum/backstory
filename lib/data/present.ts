@@ -43,7 +43,7 @@ export interface Presented {
   entity: EntityDiff;
   /** "same" when nothing but echoes of other entities' changes moved */
   state: EntityDiff["state"];
-  /** One line for the card and the strip: "New · 3 fields", "1 relationship added" */
+  /** One line for the card and the data model's summary: "New · 3 fields", "1 relationship added" */
   summary: string;
   /** Level 3: the field changes worth reading */
   fields: Diffed<Field>[];
