@@ -42,10 +42,11 @@ import {
 } from "./claude-setup.mjs";
 import { findMacApp, launchPlan, NOT_INSTALLED } from "./macapp.mjs";
 
-// First, before anything that could launch the app or wait on a server: the
-// hook runs on every turn of every session and must only ever ask.
+// Answer the hook before anything that could launch the app or wait on a
+// server: the hook runs on every turn of every session and must only ever ask.
 if (process.argv[2] === "hook") {
-  // A backstop for anything that hangs past the take's own timeout.
+  // Exit after five seconds, a backstop for anything that hangs past the
+  // take's own timeout.
   setTimeout(() => process.exit(0), 5000);
   if (process.argv[3] === "stop") {
     await stopHook(await readStdin(), {
