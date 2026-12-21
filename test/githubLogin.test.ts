@@ -96,6 +96,22 @@ test("a code left too long expires", async () => {
   assert.deepEqual(run.state, { state: "expired" });
 });
 
+test("a code still pending when its time runs out expires", async () => {
+  const run = await signIn([]);
+  assert.deepEqual(run.state, { state: "expired" });
+  assert.equal(run.token, null);
+  assert.ok(run.sleeps.reduce((sum, ms) => sum + ms, 0) >= 900_000);
+});
+
+test("a token that can't be saved fails with why, and nothing is saved", async () => {
+  const run = await signIn([{ access_token: "not a token!" }]);
+  assert.deepEqual(run.state, {
+    state: "failed",
+    message: "GitHub sent a token Backstory doesn't recognise.",
+  });
+  assert.equal(run.token, null);
+});
+
 test("slow_down waits the interval GitHub asks for", async () => {
   const run = await signIn([
     { error: "slow_down", interval: 10 },
