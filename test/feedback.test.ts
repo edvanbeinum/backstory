@@ -6,7 +6,12 @@ import { test } from "node:test";
 
 import { parseUnifiedDiff } from "../lib/diff";
 import { BRANCH_REV, WORKING_REV } from "../lib/constants";
-import { anchorNotes, formatFeedback, locateNote } from "../lib/feedback";
+import {
+  anchorNotes,
+  fileForNote,
+  formatFeedback,
+  locateNote,
+} from "../lib/feedback";
 import { changeNotes, getNotes, parseChange } from "../lib/notes";
 import { db } from "../lib/store";
 import type { DiffFile, Note } from "../lib/types";
@@ -182,6 +187,22 @@ test("notes persist per checkout, and edits keep their original time", async () 
     }),
     /empty/,
   );
+});
+
+test("a note finds its file by either name, so a rename doesn't orphan it", () => {
+  const files = [
+    file,
+    ...parseUnifiedDiff(`diff --git a/src/from.ts b/src/to.ts
+similarity index 92%
+rename from src/from.ts
+rename to src/to.ts
+`),
+  ];
+  assert.equal(fileForNote(files, note({ path: "src/a.ts" })), file);
+  assert.equal(fileForNote(files, note({ path: "src/from.ts" })), files[1]);
+  assert.equal(fileForNote(files, note({ path: "src/to.ts" })), files[1]);
+  assert.equal(fileForNote(files, note({ path: "src/gone.ts" })), undefined);
+  assert.equal(fileForNote(files, note({ path: null })), undefined);
 });
 
 test("a note on a file with no uncommitted changes says so", () => {
