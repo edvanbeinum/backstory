@@ -160,7 +160,7 @@ async function githubRowWithToken(api: string) {
 
 test("GitHub's row is ready with a working saved token and no gh", async () => {
   const api = await githubApiStandIn(() => ({
-    json: { data: { viewer: { login: "ed" } } },
+    json: { data: { viewer: { login: "author" } } },
   }));
   try {
     assert.deepEqual(await githubRowWithToken(api.url), {
