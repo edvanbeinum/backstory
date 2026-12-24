@@ -15,6 +15,7 @@ import { viewKey, viewParams } from "@/lib/url";
 import { edgePath, nestedLayout } from "./graph";
 import { AlertIcon, ChevronDownIcon } from "./icons";
 import { Button, CopyButton, Spinner, Ticked } from "./ui";
+import { startMainReads } from "./useViewData";
 import { useView } from "./ViewContext";
 
 /**
@@ -504,12 +505,7 @@ export async function setAutoReading(repo: string, on: boolean) {
   const params = new URLSearchParams({ repo, auto: on ? "1" : "0" });
   const response = await fetch(`/api/data?${params}`, { method: "POST" });
   if (!response.ok) throw new Error(`Backstory answered ${response.status}.`);
-  if (!on) return;
-  const trunk = `repo=${encodeURIComponent(repo)}&trunk=1`;
-  await Promise.all([
-    fetch(`/api/data?${trunk}`, { method: "POST" }),
-    fetch(`/api/map?${trunk}`, { method: "POST" }),
-  ]);
+  if (on) await startMainReads(repo);
 }
 
 /**
