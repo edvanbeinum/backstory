@@ -35,6 +35,12 @@ import { useView } from "./ViewContext";
 /** A hunk by its first changed line, as `coverage` names it. */
 export const hunkKey = (side: "old" | "new", line: number) => `${side}:${line}`;
 
+const fileSectionId = (path: string) => `file-${encodeURIComponent(path)}`;
+
+/** A file's section in the diff, once it has rendered. */
+export const fileSection = (root: ParentNode, path: string) =>
+  root.querySelector<HTMLElement>(`#${CSS.escape(fileSectionId(path))}`);
+
 function firstChange(hunk: DiffFileType["hunks"][number]): string | null {
   const added = hunk.lines.find((l) => l.type === "add");
   if (added?.newNo != null) return hunkKey("new", added.newNo);
@@ -236,7 +242,7 @@ export function DiffFile({
   return (
     <section
       ref={sectionRef}
-      id={`file-${encodeURIComponent(file.path)}`}
+      id={fileSectionId(file.path)}
       // No overflow-hidden here: it would make this section the sticky
       // header's containing scrollport, and since the section itself never
       // scrolls, the filename would never actually stick. Corners are
