@@ -22,7 +22,7 @@ interface Evidence {
 export interface Finding {
   id: string;
   kind: "vendor-fields" | "two-ways" | "repeated-flows";
-  /** A few words, for the strip and for the place it's pinned */
+  /** A few words, for the place it's pinned */
   short: string;
   /** The fact, in a line */
   title: string;
