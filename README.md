@@ -75,9 +75,10 @@ reach an agent that's busy.
 [Claude Code](https://claude.com/claude-code) and run `claude auth login`, then come back to
 Backstory's window. It checks again and opens.
 
-**A banner sits where the PR's review comments should be.** GitHub isn't
-connected. Press **Connect GitHub** in the banner and approve the code on
-github.com, or run `gh auth login` and refresh the window.
+**The workspace header says why GitHub isn't available, in place of the PR.**
+GitHub isn't connected. Press **Connect GitHub** next to it, then **Connect
+GitHub** on the setup checklist, and approve the code on github.com. Or run
+`gh auth login` and refresh the window.
 
 **The map's line on Story says it couldn't read the map, instead of drawing
 it.** The repo's
