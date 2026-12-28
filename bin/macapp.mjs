@@ -18,7 +18,7 @@ export const NOT_INSTALLED =
   "Applications.";
 
 /** Where to look for the Mac app, in order. BACKSTORY_APP names one explicitly. */
-export function macAppCandidates(env = process.env) {
+function macAppCandidates(env = process.env) {
   return [
     env.BACKSTORY_APP,
     "/Applications/Backstory.app",

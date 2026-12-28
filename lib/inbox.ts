@@ -21,7 +21,7 @@ import { mapTrunkStatus } from "./models/cache";
  * measured at 0.48s for ten branches. Everything else is local git.
  */
 
-export interface InboxPr {
+interface InboxPr {
   number: number;
   title: string;
   state: string;
@@ -32,7 +32,7 @@ export interface InboxPr {
 }
 
 /** What a branch changes against its base. */
-export interface InboxChanges {
+interface InboxChanges {
   commits: number;
   files: number;
   additions: number;

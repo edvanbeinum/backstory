@@ -91,7 +91,7 @@ const BACKSTORY_HOOK =
   /^\s*(?:'((?:(?:[^']|'\\'')*\/)?backstory)'|"((?:[^"]*\/)?backstory)"|((?:[^\s'"]*\/)?backstory))\s+hook\s+stop\s*$/;
 
 /** Well under the hook's timeout, and short enough not to be felt per turn. */
-export const TAKE_TIMEOUT_MS = 2000;
+const TAKE_TIMEOUT_MS = 2000;
 
 /**
  * Handle one Stop event: print the notes for this session, if there are any.

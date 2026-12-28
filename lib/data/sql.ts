@@ -35,7 +35,7 @@ const qualified = (name: string) => {
 const unqualified = (key: string) => key.slice(key.lastIndexOf(".") + 1);
 
 /** The text's statements, split on `;` outside quotes, with comments gone. */
-export function statements(text: string): string[] {
+function statements(text: string): string[] {
   const out: string[] = [];
   let current = "";
   let quote: string | null = null;

@@ -155,7 +155,7 @@ export async function showFile(
   });
 }
 
-export const exists = (file: string) =>
+const exists = (file: string) =>
   fs.access(file).then(
     () => true,
     () => false,
