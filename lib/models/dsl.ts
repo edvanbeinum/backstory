@@ -60,7 +60,7 @@ export function assignIds(output: DraftOutput): DraftIds {
  * A quoted DSL string: one line, `"` escaped, and no `\` at the end, where
  * it would escape the closing quote.
  */
-export function quote(text: string): string {
+function quote(text: string): string {
   const flat = text
     .replace(/\s+/g, " ")
     .trim()

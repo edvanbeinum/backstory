@@ -30,7 +30,7 @@ import { isBackstoryHook } from "./hook.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 /** The launcher sits next to this module only in the Mac app's bundle. */
-export const BUNDLED_SCRIPT = path.join(here, "backstory");
+const BUNDLED_SCRIPT = path.join(here, "backstory");
 const TEMPLATE = path.join(
   here,
   "..",
@@ -41,7 +41,7 @@ const TEMPLATE = path.join(
 /** Where the launcher lives in any copy of the app; marks a command file setup wrote. */
 const BUNDLE_MARK = "/Contents/Resources/bin/backstory";
 
-export const NO_SCRIPT =
+const NO_SCRIPT =
   "this backstory isn't the Mac app's; set it up from Backstory's Mac app.";
 
 /** Quotes `text` for `sh`, which is what Claude Code runs a hook's command with. */
@@ -49,7 +49,7 @@ export function shellQuote(text) {
   return `'${text.replaceAll("'", `'\\''`)}'`;
 }
 
-export function defaultClaudeDir(env = process.env) {
+function defaultClaudeDir(env = process.env) {
   return env.CLAUDE_CONFIG_DIR || path.join(homedir(), ".claude");
 }
 

@@ -15,7 +15,7 @@ import { gh, githubTokenWorks } from "./github";
  */
 
 export type SetupId = "git" | "claude" | "github" | "reviews";
-export type SetupState = "missing" | "logged-out" | "ready";
+type SetupState = "missing" | "logged-out" | "ready";
 
 export interface SetupRow {
   id: SetupId;

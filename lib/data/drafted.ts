@@ -125,7 +125,7 @@ const steering = (files: string[] | null) =>
     ? `\nThe data model is declared in the files matching these globs: ${files.join(" ")}. Read those; leave out records declared anywhere else.\n`
     : "";
 
-export const headPrompt = (files: string[] | null = null) =>
+const headPrompt = (files: string[] | null = null) =>
   `You are reading the code of one commit of a repository, in the current directory. Nothing may be run.
 
 Write down this program's data model: the records it persists, the things a reader would draw as an entity-relationship diagram. Whatever the storage is: a database, an ORM, JSON files, a key-value store, browser storage. In storage, name the kinds of store it keeps them in, in at most 15 plain words, with no file names, keys or contents, e.g. "A Postgres database." or "JSON files in the app's folders, UserDefaults and the Keychain."

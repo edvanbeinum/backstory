@@ -178,10 +178,7 @@ export function summarise(flow: Flow, hunks: FlowHunk[]): FlowSummary {
 }
 
 /** Participants in lane order, keeping only the ones these rows use. */
-export function participantsFor(
-  flow: Flow,
-  rows: FlowRow[],
-): Flow["participants"] {
+function participantsFor(flow: Flow, rows: FlowRow[]): Flow["participants"] {
   const used = new Set(rows.flatMap((r) => [r.step.from, r.step.to]));
   const known = flow.participants.filter((p) => used.has(p.name));
   const extra = [...used]
